@@ -18,9 +18,24 @@ const AboutSection = () => {
           <div className="w-24 h-1 bg-gradient-primary mx-auto mb-8"></div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-3 gap-12 items-center">
+          {/* Profile Image */}
+          <div className="flex justify-center lg:justify-start">
+            <div className="relative">
+              <div className="w-80 h-80 rounded-2xl overflow-hidden shadow-card border-4 border-primary/10">
+                <img 
+                  src="/lovable-uploads/59e5f27c-92b0-4cbf-8f41-35f4218e9d11.png"
+                  alt="Mallikarjuna at work"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-gradient-secondary rounded-full opacity-20 animate-float"></div>
+              <div className="absolute -top-4 -left-4 w-16 h-16 bg-gradient-primary rounded-full opacity-30 animate-float" style={{animationDelay: '1s'}}></div>
+            </div>
+          </div>
+
           {/* About Text */}
-          <div className="space-y-6">
+          <div className="lg:col-span-2 space-y-6">
             <div className="space-y-4">
               <p className="text-lg text-muted-foreground leading-relaxed">
                 I'm a dedicated and motivated software development student with a passion for building 
@@ -49,25 +64,25 @@ const AboutSection = () => {
               ))}
             </div>
           </div>
+        </div>
 
-          {/* Stats Grid */}
-          <div className="grid grid-cols-2 gap-6">
-            {highlights.map((item, index) => (
-              <Card key={index} className="text-center p-6 hover:shadow-soft transition-all duration-300 border border-border/50">
-                <CardContent className="p-0">
-                  <div className="text-3xl lg:text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">
-                    {item.number}
-                  </div>
-                  <div className="text-lg font-semibold text-foreground mb-1">
-                    {item.label}
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    {item.description}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+        {/* Stats Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
+          {highlights.map((item, index) => (
+            <Card key={index} className="text-center p-6 hover:shadow-soft transition-all duration-300 border border-border/50">
+              <CardContent className="p-0">
+                <div className="text-3xl lg:text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">
+                  {item.number}
+                </div>
+                <div className="text-lg font-semibold text-foreground mb-1">
+                  {item.label}
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  {item.description}
+                </div>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </div>
     </section>

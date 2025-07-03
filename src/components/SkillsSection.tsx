@@ -5,31 +5,91 @@ const SkillsSection = () => {
     {
       title: "Programming Languages",
       skills: [
-        { name: "Python", level: 90 },
-        { name: "Java", level: 85 },
-        { name: "HTML", level: 95 },
-        { name: "CSS", level: 90 },
-        { name: "SQL", level: 80 }
+        { 
+          name: "Python", 
+          level: 90, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" 
+        },
+        { 
+          name: "Java", 
+          level: 85, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" 
+        },
+        { 
+          name: "HTML", 
+          level: 95, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" 
+        },
+        { 
+          name: "CSS", 
+          level: 90, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" 
+        },
+        { 
+          name: "SQL", 
+          level: 80, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" 
+        }
       ]
     },
     {
       title: "Tools & Technologies",
       skills: [
-        { name: "Git", level: 85 },
-        { name: "Google Colab", level: 90 },
-        { name: "MySQL", level: 80 },
-        { name: "Jupyter Notebook", level: 90 },
-        { name: "VS Code", level: 95 }
+        { 
+          name: "Git", 
+          level: 85, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" 
+        },
+        { 
+          name: "Google Colab", 
+          level: 90, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" 
+        },
+        { 
+          name: "MySQL", 
+          level: 80, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" 
+        },
+        { 
+          name: "Jupyter", 
+          level: 90, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" 
+        },
+        { 
+          name: "VS Code", 
+          level: 95, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" 
+        }
       ]
     },
     {
-      title: "Soft Skills",
+      title: "Frameworks & Libraries",
       skills: [
-        { name: "Leadership", level: 85 },
-        { name: "Teamwork", level: 90 },
-        { name: "Time Management", level: 85 },
-        { name: "Adaptability", level: 90 },
-        { name: "Communication", level: 85 }
+        { 
+          name: "TensorFlow", 
+          level: 75, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" 
+        },
+        { 
+          name: "Pandas", 
+          level: 85, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" 
+        },
+        { 
+          name: "React", 
+          level: 70, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" 
+        },
+        { 
+          name: "Node.js", 
+          level: 65, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" 
+        },
+        { 
+          name: "Docker", 
+          level: 60, 
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" 
+        }
       ]
     }
   ];
@@ -60,8 +120,15 @@ const SkillsSection = () => {
                 <div className="space-y-4">
                   {category.skills.map((skill, skillIndex) => (
                     <div key={skillIndex}>
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="text-sm font-medium">{skill.name}</span>
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center gap-3">
+                          <img 
+                            src={skill.icon} 
+                            alt={skill.name}
+                            className="w-6 h-6"
+                          />
+                          <span className="text-sm font-medium">{skill.name}</span>
+                        </div>
                         <span className="text-sm text-muted-foreground">{skill.level}%</span>
                       </div>
                       <div className="w-full bg-secondary rounded-full h-2">

@@ -1,6 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github } from "lucide-react";
+import chatbotImage from "@/assets/chatbot-project.jpg";
+import bookRecommendationImage from "@/assets/book-recommendation.jpg";
+import emojiDetectionImage from "@/assets/emoji-detection.jpg";
 
 const ProjectsSection = () => {
   const projects = [
@@ -8,7 +11,7 @@ const ProjectsSection = () => {
       title: "GenAI-Powered Chatbot",
       description: "Built a chatbot with LLMs using advanced prompt engineering. Integrated into a web interface for real-time use with natural language processing capabilities.",
       tags: ["Python", "LLMs", "PromptEngineering", "WebApp"],
-      image: "/lovable-uploads/59e5f27c-92b0-4cbf-8f41-35f4218e9d11.png",
+      image: chatbotImage,
       github: "https://github.com",
       demo: "https://demo.com"
     },
@@ -16,7 +19,7 @@ const ProjectsSection = () => {
       title: "Book Recommendation System",
       description: "Developed a content-based recommender system analyzing genres, authors, and user preferences using machine learning algorithms for personalized suggestions.",
       tags: ["MachineLearning", "Pandas", "Recommendation", "Python"],
-      image: "/lovable-uploads/90cd5843-a9cd-49ea-9051-76810f4ee74e.png",
+      image: bookRecommendationImage,
       github: "https://github.com",
       demo: "https://demo.com"
     },
@@ -24,7 +27,7 @@ const ProjectsSection = () => {
       title: "Emoji Detection from Text",
       description: "Created an NLP model to classify emojis based on sentiment/context using ML models. Implemented text preprocessing and feature extraction techniques.",
       tags: ["NLP", "ScikitLearn", "SentimentAnalysis", "Python"],
-      image: "/lovable-uploads/ceea7a8a-7ecc-4608-97a7-08bb6f19be4e.png",
+      image: emojiDetectionImage,
       github: "https://github.com",
       demo: "https://demo.com"
     }
