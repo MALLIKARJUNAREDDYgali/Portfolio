@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Github, Linkedin } from "lucide-react";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -57,9 +57,27 @@ const Navigation = () => {
                 {item.label}
               </button>
             ))}
-            <Button variant="hero" size="sm">
-              Resume
-            </Button>
+            <div className="flex items-center gap-4">
+              <a 
+                href="https://github.com/MALLIKARJUNAREDDYgali?tab=repositories" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-foreground hover:text-primary transition-colors duration-200"
+              >
+                <Github className="h-5 w-5" />
+              </a>
+              <a 
+                href="https://linkedin.com/in/gali-mallikarjuna-reddy-ab7225349" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-foreground hover:text-primary transition-colors duration-200"
+              >
+                <Linkedin className="h-5 w-5" />
+              </a>
+              <Button variant="hero" size="sm">
+                Resume
+              </Button>
+            </div>
           </div>
 
           {/* Mobile Menu Button */}
@@ -84,6 +102,24 @@ const Navigation = () => {
                   {item.label}
                 </button>
               ))}
+              <div className="flex items-center gap-4 mt-4">
+                <a 
+                  href="https://github.com/MALLIKARJUNAREDDYgali?tab=repositories" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-foreground hover:text-primary transition-colors duration-200"
+                >
+                  <Github className="h-5 w-5" />
+                </a>
+                <a 
+                  href="https://linkedin.com/in/gali-mallikarjuna-reddy-ab7225349" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-foreground hover:text-primary transition-colors duration-200"
+                >
+                  <Linkedin className="h-5 w-5" />
+                </a>
+              </div>
               <Button variant="hero" size="sm" className="w-full mt-4">
                 Resume
               </Button>

@@ -6,6 +6,7 @@ import SkillsSection from "@/components/SkillsSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import EducationSection from "@/components/EducationSection";
 import ContactSection from "@/components/ContactSection";
+import { Github, Linkedin } from "lucide-react";
 
 const Index = () => {
   return (
@@ -24,6 +25,24 @@ const Index = () => {
       {/* Footer */}
       <footer className="bg-foreground text-background py-8 px-4">
         <div className="max-w-6xl mx-auto text-center">
+          <div className="flex justify-center gap-6 mb-4">
+            <a 
+              href="https://github.com/MALLIKARJUNAREDDYgali?tab=repositories" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-background hover:text-primary transition-colors duration-200"
+            >
+              <Github className="h-6 w-6" />
+            </a>
+            <a 
+              href="https://linkedin.com/in/gali-mallikarjuna-reddy-ab7225349" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-background hover:text-primary transition-colors duration-200"
+            >
+              <Linkedin className="h-6 w-6" />
+            </a>
+          </div>
           <p className="text-sm">
             © 2024 Mallikarjuna Reddy Gali. Built with passion and modern web technologies.
           </p>

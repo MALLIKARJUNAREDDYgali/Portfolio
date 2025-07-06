@@ -9,27 +9,27 @@ const ProjectsSection = () => {
   const projects = [
     {
       title: "GenAI-Powered Chatbot",
-      description: "Built a chatbot with LLMs using advanced prompt engineering. Integrated into a web interface for real-time use with natural language processing capabilities.",
+      description: "Built an intelligent chatbot using LLMs and prompt engineering, with a web-based UI for natural language processing capabilities.",
       tags: ["Python", "LLMs", "PromptEngineering", "WebApp"],
       image: chatbotImage,
-      github: "https://github.com",
-      demo: "https://demo.com"
+      github: "https://github.com/MALLIKARJUNAREDDYgali/CHAT-BOT",
+      demo: null
     },
     {
       title: "Book Recommendation System",
-      description: "Developed a content-based recommender system analyzing genres, authors, and user preferences using machine learning algorithms for personalized suggestions.",
+      description: "A machine learning system that recommends books using content-based filtering algorithms for personalized user experiences.",
       tags: ["MachineLearning", "Pandas", "Recommendation", "Python"],
       image: bookRecommendationImage,
-      github: "https://github.com",
-      demo: "https://demo.com"
+      github: "https://github.com/MALLIKARJUNAREDDYgali/BOOK_RES",
+      demo: null
     },
     {
       title: "Emoji Detection from Text",
-      description: "Created an NLP model to classify emojis based on sentiment/context using ML models. Implemented text preprocessing and feature extraction techniques.",
+      description: "NLP model that detects and classifies emojis based on sentiment and context using machine learning techniques.",
       tags: ["NLP", "ScikitLearn", "SentimentAnalysis", "Python"],
       image: emojiDetectionImage,
-      github: "https://github.com",
-      demo: "https://demo.com"
+      github: "https://github.com/MALLIKARJUNAREDDYgali/emoji_detection",
+      demo: null
     }
   ];
 
@@ -85,14 +85,26 @@ const ProjectsSection = () => {
                 </div>
                 
                 <div className="flex gap-3 pt-4">
-                  <Button variant="outline" size="sm" className="flex-1">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="flex-1"
+                    onClick={() => window.open(project.github, '_blank')}
+                  >
                     <Github className="h-4 w-4 mr-2" />
-                    Code
+                    View Code
                   </Button>
-                  <Button variant="default" size="sm" className="flex-1">
-                    <ExternalLink className="h-4 w-4 mr-2" />
-                    Demo
-                  </Button>
+                  {project.demo && (
+                    <Button 
+                      variant="default" 
+                      size="sm" 
+                      className="flex-1"
+                      onClick={() => window.open(project.demo, '_blank')}
+                    >
+                      <ExternalLink className="h-4 w-4 mr-2" />
+                      Demo
+                    </Button>
+                  )}
                 </div>
               </CardContent>
             </Card>
