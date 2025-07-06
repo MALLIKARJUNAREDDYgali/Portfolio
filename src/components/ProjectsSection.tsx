@@ -51,7 +51,7 @@ const ProjectsSection = () => {
           {projects.map((project, index) => (
             <Card 
               key={index} 
-              className="group hover:shadow-card transition-all duration-300 overflow-hidden border border-border/50 hover:border-primary/20"
+              className="group hover:shadow-floating transition-all duration-500 overflow-hidden border border-border/50 hover:border-primary/50 bg-card/80 backdrop-blur-sm hover:scale-105"
             >
               <div className="relative overflow-hidden">
                 <img 

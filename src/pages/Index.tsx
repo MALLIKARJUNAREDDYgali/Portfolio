@@ -10,9 +10,14 @@ import { Github, Linkedin } from "lucide-react";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative overflow-hidden">
+      {/* Animated background blobs */}
+      <div className="floating-blob"></div>
+      <div className="floating-blob"></div>
+      <div className="floating-blob"></div>
+      
       <Navigation />
-      <main>
+      <main className="relative z-10">
         <HeroSection />
         <AboutSection />
         <ProjectsSection />

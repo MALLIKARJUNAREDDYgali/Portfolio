@@ -8,44 +8,46 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 220 20% 97%;
+    --background: 220 25% 98%;
     --foreground: 220 15% 15%;
 
-    --card: 0 0% 100%;
+    --card: 0 0% 100% / 0.8;
     --card-foreground: 220 15% 15%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 220 15% 15%;
 
-    --primary: 240 100% 65%;
+    --primary: 266 85% 58%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 260 80% 75%;
+    --primary-glow: 280 80% 70%;
 
-    --secondary: 260 20% 96%;
+    --secondary: 290 30% 95%;
     --secondary-foreground: 240 15% 25%;
 
     --muted: 240 10% 94%;
     --muted-foreground: 240 8% 55%;
 
-    --accent: 280 100% 70%;
+    --accent: 14 90% 60%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 240 10% 90%;
+    --border: 240 10% 90% / 0.3;
     --input: 240 10% 90%;
-    --ring: 240 100% 65%;
+    --ring: 266 85% 58%;
 
-    /* Tech-inspired gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(240 100% 65%), hsl(260 80% 75%));
-    --gradient-secondary: linear-gradient(135deg, hsl(280 100% 70%), hsl(240 100% 65%));
-    --gradient-hero: linear-gradient(135deg, hsl(240 100% 65% / 0.1), hsl(280 100% 70% / 0.1));
+    /* Modern gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(266 85% 58%), hsl(280 80% 70%));
+    --gradient-secondary: linear-gradient(135deg, hsl(14 90% 60%), hsl(45 100% 65%));
+    --gradient-background: linear-gradient(135deg, hsl(220 25% 98%), hsl(260 35% 96%));
+    --gradient-hero: linear-gradient(135deg, hsl(266 85% 58% / 0.1), hsl(280 80% 70% / 0.1));
     
-    /* Shadows with tech theme */
-    --shadow-soft: 0 4px 20px hsl(240 100% 65% / 0.15);
-    --shadow-glow: 0 0 40px hsl(240 100% 65% / 0.3);
-    --shadow-card: 0 8px 32px hsl(240 20% 20% / 0.1);
+    /* Enhanced shadows */
+    --shadow-soft: 0 8px 25px hsl(266 85% 58% / 0.1);
+    --shadow-glow: 0 0 50px hsl(266 85% 58% / 0.2);
+    --shadow-card: 0 10px 40px hsl(220 15% 15% / 0.1);
+    --shadow-floating: 0 20px 60px hsl(266 85% 58% / 0.15);
 
     /* Animations */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -115,6 +117,72 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-poppins;
+    background: linear-gradient(135deg, hsl(220 25% 98%), hsl(260 35% 96%));
+    min-height: 100vh;
+  }
+
+  /* Floating blob animations */
+  .floating-blob {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: float 20s infinite linear;
+  }
+
+  .floating-blob:nth-child(1) {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(45deg, hsl(266 85% 58%), hsl(280 80% 70%));
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+
+  .floating-blob:nth-child(2) {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(45deg, hsl(14 90% 60%), hsl(45 100% 65%));
+    top: 60%;
+    right: 15%;
+    animation-delay: -7s;
+  }
+
+  .floating-blob:nth-child(3) {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(45deg, hsl(280 80% 70%), hsl(266 85% 58%));
+    bottom: 20%;
+    left: 20%;
+    animation-delay: -14s;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) translateX(0px) rotate(0deg);
+    }
+    25% {
+      transform: translateY(-20px) translateX(10px) rotate(90deg);
+    }
+    50% {
+      transform: translateY(-10px) translateX(-10px) rotate(180deg);
+    }
+    75% {
+      transform: translateY(-30px) translateX(5px) rotate(270deg);
+    }
+  }
+
+  /* Skill icons carousel animation */
+  @keyframes scroll-horizontal {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .skills-carousel {
+    animation: scroll-horizontal 20s linear infinite;
   }
 }
