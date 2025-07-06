@@ -114,19 +114,25 @@ const SkillsSection = () => {
         {/* Skills Grid */}
         <div className="grid lg:grid-cols-3 gap-8 mb-16">
           {skillCategories.map((category, index) => (
-            <Card key={index} className="hover:shadow-soft transition-all duration-300 border border-border/50">
+            <Card key={index} className="hover:shadow-card transition-all duration-500 border border-border/50 hover:border-primary/30 group hover:scale-105">
               <CardContent className="p-6">
-                <h3 className="text-xl font-bold mb-6 text-center">{category.title}</h3>
+                <h3 className="text-xl font-bold mb-6 text-center group-hover:text-primary transition-colors duration-300">{category.title}</h3>
                 <div className="space-y-4">
                   {category.skills.map((skill, skillIndex) => (
                     <div key={skillIndex}>
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-3">
-                          <img 
-                            src={skill.icon} 
-                            alt={skill.name}
-                            className="w-6 h-6"
-                          />
+                          <div className="relative group">
+                            <img 
+                              src={skill.icon} 
+                              alt={skill.name}
+                              className="w-8 h-8 transition-all duration-500 transform group-hover:rotate-180 group-hover:scale-110 drop-shadow-lg hover:drop-shadow-xl"
+                              style={{
+                                filter: 'drop-shadow(0 4px 8px rgba(99, 102, 241, 0.3))'
+                              }}
+                            />
+                            <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-20 rounded-full transition-opacity duration-300"></div>
+                          </div>
                           <span className="text-sm font-medium">{skill.name}</span>
                         </div>
                         <span className="text-sm text-muted-foreground">{skill.level}%</span>
@@ -154,11 +160,11 @@ const SkillsSection = () => {
             {interests.map((interest, index) => (
               <Card 
                 key={index} 
-                className="text-center p-6 hover:shadow-soft transition-all duration-300 hover:scale-105 border border-border/50 group"
+                className="text-center p-6 hover:shadow-glow transition-all duration-500 hover:scale-110 border border-border/50 group hover:border-primary/50 bg-gradient-to-br from-background to-muted/20"
               >
                 <CardContent className="p-0">
-                  <div className="text-4xl mb-4 group-hover:animate-bounce">{interest.icon}</div>
-                  <h4 className="font-semibold text-sm leading-tight">{interest.title}</h4>
+                  <div className="text-4xl mb-4 group-hover:animate-pulse transform group-hover:rotate-12 transition-transform duration-300">{interest.icon}</div>
+                  <h4 className="font-semibold text-sm leading-tight group-hover:text-primary transition-colors duration-300">{interest.title}</h4>
                 </CardContent>
               </Card>
             ))}
@@ -171,19 +177,19 @@ const SkillsSection = () => {
             <span className="bg-gradient-primary bg-clip-text text-transparent">Certifications</span>
           </h3>
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <Card className="hover:shadow-soft transition-all duration-300 border border-border/50">
+            <Card className="hover:shadow-glow transition-all duration-500 border border-border/50 group hover:scale-105 hover:border-primary/30">
               <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">🐍</span>
+                <div className="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-4 group-hover:rotate-180 transition-transform duration-500 shadow-lg">
+                  <span className="text-2xl group-hover:scale-110 transition-transform duration-300">🐍</span>
                 </div>
                 <h4 className="text-lg font-bold mb-2">Python & DSA</h4>
                 <p className="text-muted-foreground">Udemy</p>
               </CardContent>
             </Card>
-            <Card className="hover:shadow-soft transition-all duration-300 border border-border/50">
+            <Card className="hover:shadow-glow transition-all duration-500 border border-border/50 group hover:scale-105 hover:border-primary/30">
               <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-secondary rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">📊</span>
+                <div className="w-16 h-16 bg-gradient-secondary rounded-full flex items-center justify-center mx-auto mb-4 group-hover:rotate-180 transition-transform duration-500 shadow-lg">
+                  <span className="text-2xl group-hover:scale-110 transition-transform duration-300">📊</span>
                 </div>
                 <h4 className="text-lg font-bold mb-2">Full Stack Data Science</h4>
                 <p className="text-muted-foreground">Professional Certification</p>

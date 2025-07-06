@@ -74,9 +74,15 @@ const Navigation = () => {
               >
                 <Linkedin className="h-5 w-5" />
               </a>
-              <Button variant="hero" size="sm">
-                Resume
-              </Button>
+              <a 
+                href="/lovable-uploads/99275c1e-7adf-4174-a6be-13bd97a10794.png" 
+                download="Mallikarjuna_Reddy_Gali_Resume.png"
+                target="_blank"
+              >
+                <Button variant="hero" size="sm">
+                  Resume
+                </Button>
+              </a>
             </div>
           </div>
 
@@ -120,9 +126,15 @@ const Navigation = () => {
                   <Linkedin className="h-5 w-5" />
                 </a>
               </div>
-              <Button variant="hero" size="sm" className="w-full mt-4">
-                Resume
-              </Button>
+              <a 
+                href="/lovable-uploads/99275c1e-7adf-4174-a6be-13bd97a10794.png" 
+                download="Mallikarjuna_Reddy_Gali_Resume.png"
+                target="_blank"
+              >
+                <Button variant="hero" size="sm" className="w-full mt-4">
+                  Resume
+                </Button>
+              </a>
             </div>
           </div>
         )}
