@@ -162,14 +162,27 @@ All colors MUST be HSL.
       transform: translateY(0px) translateX(0px) rotate(0deg);
     }
     25% {
-      transform: translateY(-20px) translateX(10px) rotate(90deg);
+      transform: translateY(-25px) translateX(15px) rotate(90deg);
     }
     50% {
-      transform: translateY(-10px) translateX(-10px) rotate(180deg);
+      transform: translateY(-15px) translateX(-15px) rotate(180deg);
     }
     75% {
-      transform: translateY(-30px) translateX(5px) rotate(270deg);
+      transform: translateY(-35px) translateX(8px) rotate(270deg);
     }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(var(--primary) / 0.6), 0 0 60px hsl(var(--primary) / 0.4);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
   }
 
   /* Skill icons carousel animation */

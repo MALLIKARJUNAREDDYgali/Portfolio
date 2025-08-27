@@ -1,6 +1,26 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 const AboutSection = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    
+    const element = document.getElementById('about');
+    if (element) observer.observe(element);
+    
+    return () => observer.disconnect();
+  }, []);
+
   const highlights = [
     { number: "8.3", label: "GPA", description: "Current Academic Performance" },
     { number: "4+", label: "Projects", description: "Built with passion" },
@@ -11,12 +31,22 @@ const AboutSection = () => {
   return (
     <section id="about" className="py-20 px-4 bg-background">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 50 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
+        >
           <h2 className="text-4xl lg:text-5xl font-bold mb-6">
             About <span className="bg-gradient-primary bg-clip-text text-transparent">Me</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-primary mx-auto mb-8"></div>
-        </div>
+          <motion.div 
+            className="w-24 h-1 bg-gradient-primary mx-auto mb-8"
+            initial={{ width: 0 }}
+            animate={isVisible ? { width: 96 } : {}}
+            transition={{ duration: 1, delay: 0.5 }}
+          />
+        </motion.div>
 
         <div className="grid lg:grid-cols-3 gap-12 items-center">
           {/* Profile Image */}
@@ -69,19 +99,36 @@ const AboutSection = () => {
         {/* Stats Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
           {highlights.map((item, index) => (
-            <Card key={index} className="text-center p-6 hover:shadow-soft transition-all duration-300 border border-border/50">
-              <CardContent className="p-0">
-                <div className="text-3xl lg:text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">
-                  {item.number}
-                </div>
-                <div className="text-lg font-semibold text-foreground mb-1">
-                  {item.label}
-                </div>
-                <div className="text-sm text-muted-foreground">
-                  {item.description}
-                </div>
-              </CardContent>
-            </Card>
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 50 }}
+              animate={isVisible ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 1.2 + index * 0.1 }}
+              whileHover={{ y: -10, scale: 1.05 }}
+            >
+              <Card className="text-center p-6 hover:shadow-soft transition-all duration-300 border border-border/50 h-full">
+                <CardContent className="p-0">
+                  <motion.div 
+                    className="text-3xl lg:text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2"
+                    initial={{ scale: 0 }}
+                    animate={isVisible ? { scale: 1 } : {}}
+                    transition={{ 
+                      type: "spring", 
+                      stiffness: 300, 
+                      delay: 1.5 + index * 0.1 
+                    }}
+                  >
+                    {item.number}
+                  </motion.div>
+                  <div className="text-lg font-semibold text-foreground mb-1">
+                    {item.label}
+                  </div>
+                  <div className="text-sm text-muted-foreground">
+                    {item.description}
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
         </div>
       </div>
