@@ -4,6 +4,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Mail, Phone, MapPin, Github, Linkedin } from "lucide-react";
+import { useEffect, useState } from "react";
+import { toast } from "@/hooks/use-toast";
 
 const ContactSection = () => {
   const contactInfo = [
@@ -41,6 +43,62 @@ const ContactSection = () => {
       color: "hover:text-blue-600"
     }
   ];
+
+  const [webhookUrl, setWebhookUrl] = useState<string>(localStorage.getItem("zapier_webhook_url") || "");
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    localStorage.setItem("zapier_webhook_url", webhookUrl);
+  }, [webhookUrl]);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (!webhookUrl) {
+      toast({
+        title: "Webhook required",
+        description: "Please enter your Zapier webhook URL to receive messages.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const payload = {
+      name: data.get("name"),
+      email: data.get("email"),
+      subject: data.get("subject"),
+      message: data.get("message"),
+      timestamp: new Date().toISOString(),
+      triggered_from: window.location.origin,
+    };
+
+    try {
+      setIsLoading(true);
+      await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        mode: "no-cors",
+        body: JSON.stringify(payload),
+      });
+
+      toast({
+        title: "Request sent",
+        description: "Please check your Zap history to confirm it was triggered.",
+      });
+      form.reset();
+    } catch (error) {
+      console.error("Error triggering webhook:", error);
+      toast({
+        title: "Error",
+        description: "Failed to send. Check the webhook URL and try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <section id="contact" className="py-20 px-4 bg-background">
@@ -117,47 +175,66 @@ const ContactSection = () => {
             <CardHeader>
               <CardTitle className="text-2xl">Send a Message</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-4">
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="name">Name</Label>
+                    <Input 
+                      id="name"
+                      name="name"
+                      placeholder="Your name"
+                      required
+                      className="border-border/50 focus:border-primary"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input 
+                      id="email" 
+                      name="email"
+                      type="email" 
+                      placeholder="your.email@example.com"
+                      required
+                      className="border-border/50 focus:border-primary"
+                    />
+                  </div>
+                </div>
                 <div className="space-y-2">
-                  <Label htmlFor="name">Name</Label>
+                  <Label htmlFor="subject">Subject</Label>
                   <Input 
-                    id="name" 
-                    placeholder="Your name"
+                    id="subject"
+                    name="subject"
+                    placeholder="What's this about?"
                     className="border-border/50 focus:border-primary"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input 
-                    id="email" 
-                    type="email" 
-                    placeholder="your.email@example.com"
-                    className="border-border/50 focus:border-primary"
+                  <Label htmlFor="message">Message</Label>
+                  <Textarea 
+                    id="message"
+                    name="message"
+                    placeholder="Your message..."
+                    rows={5}
+                    className="border-border/50 focus:border-primary resize-none"
                   />
                 </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="subject">Subject</Label>
-                <Input 
-                  id="subject" 
-                  placeholder="What's this about?"
-                  className="border-border/50 focus:border-primary"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="message">Message</Label>
-                <Textarea 
-                  id="message" 
-                  placeholder="Your message..."
-                  rows={5}
-                  className="border-border/50 focus:border-primary resize-none"
-                />
-              </div>
-              <Button variant="hero" size="lg" className="w-full">
-                Send Message
-                <Mail className="ml-2 h-4 w-4" />
-              </Button>
+                <div className="space-y-2">
+                  <Label htmlFor="webhook">Zapier Webhook URL (owner only)</Label>
+                  <Input
+                    id="webhook"
+                    placeholder="https://hooks.zapier.com/..."
+                    value={webhookUrl}
+                    onChange={(e) => setWebhookUrl(e.target.value)}
+                    className="border-border/50 focus:border-primary"
+                  />
+                  <p className="text-xs text-muted-foreground">Saved locally in your browser. Visitors don't need this.</p>
+                </div>
+                <Button type="submit" variant="hero" size="lg" className="w-full" disabled={isLoading}>
+                  {isLoading ? "Sending..." : "Send Message"}
+                  <Mail className="ml-2 h-4 w-4" />
+                </Button>
+              </form>
             </CardContent>
           </Card>
         </div>
