@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/button";
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin, ArrowDown, Sparkles, Mail, Eye } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 
 const HeroSection = () => {
   const [displayedText, setDisplayedText] = useState("");
   const fullName = "Mallikarjuna Reddy Gali";
-  
+
   useEffect(() => {
     let index = 0;
     const timer = setInterval(() => {
@@ -16,201 +16,289 @@ const HeroSection = () => {
       } else {
         clearInterval(timer);
       }
-    }, 100);
-    
+    }, 80);
+
     return () => clearInterval(timer);
   }, []);
 
+  const scrollToSection = (href: string) => {
+    const element = document.querySelector(href);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-hero px-4 py-20 relative overflow-hidden">
+    <section className="min-h-screen flex items-center justify-center px-6 py-24 relative overflow-hidden mesh-bg">
+      {/* Animated Grid Background */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0" style={{
+          backgroundImage: `radial-gradient(circle at 1px 1px, hsl(258 90% 60% / 0.04) 1px, transparent 0)`,
+          backgroundSize: '40px 40px'
+        }} />
+      </div>
+
       {/* Floating Particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(20)].map((_, i) => (
+        {[...Array(15)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-2 h-2 bg-primary/20 rounded-full"
-            animate={{
-              y: [-20, -100],
-              opacity: [0, 1, 0],
-            }}
-            transition={{
-              duration: Math.random() * 3 + 2,
-              repeat: Infinity,
-              delay: Math.random() * 2,
-            }}
+            className="absolute rounded-full"
             style={{
+              width: Math.random() * 4 + 2,
+              height: Math.random() * 4 + 2,
+              background: i % 2 === 0 
+                ? 'hsl(258 90% 60% / 0.3)' 
+                : 'hsl(200 95% 55% / 0.3)',
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
+            }}
+            animate={{
+              y: [-30, -80],
+              opacity: [0, 0.8, 0],
+            }}
+            transition={{
+              duration: Math.random() * 4 + 3,
+              repeat: Infinity,
+              delay: Math.random() * 3,
             }}
           />
         ))}
       </div>
-      
-      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center relative z-10">
         {/* Text Content */}
-        <motion.div 
+        <motion.div
           className="space-y-8"
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <div className="space-y-4">
-            <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
+          {/* Status Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-sm font-medium text-foreground/70">
+              <span className="w-2 h-2 rounded-full bg-green-500 animate-status-pulse"></span>
+              Available for Freelance Work
+            </div>
+          </motion.div>
+
+          <div className="space-y-5">
+            <h1 className="text-5xl lg:text-7xl font-bold leading-[1.1] font-heading tracking-tight">
               Hi, I'm{" "}
-              <span className="bg-gradient-primary bg-clip-text text-transparent">
+              <span className="gradient-text">
                 {displayedText}
                 <motion.span
                   animate={{ opacity: [1, 0] }}
                   transition={{ duration: 0.8, repeat: Infinity }}
-                  className="inline-block"
+                  className="inline-block ml-0.5"
                 >
                   |
                 </motion.span>
               </span>
-              <motion.span 
-                className="inline-block"
-                animate={{ 
+              <motion.span
+                className="inline-block ml-2"
+                animate={{
                   rotate: [0, 14, -8, 14, -4, 10, 0],
-                  scale: [1, 1.2, 1] 
                 }}
-                transition={{ 
+                transition={{
                   duration: 2,
                   repeat: Infinity,
-                  repeatDelay: 3 
+                  repeatDelay: 4,
                 }}
-              > 
+              >
                 👋
               </motion.span>
             </h1>
-            <motion.p 
-              className="text-xl lg:text-2xl text-muted-foreground max-w-2xl"
+
+            <motion.p
+              className="text-xl lg:text-2xl text-muted-foreground font-medium"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 2.5, duration: 0.8 }}
+              transition={{ delay: 2.2, duration: 0.8 }}
             >
-              Aspiring Software Developer | GenAI Enthusiast | Full Stack Explorer
+              <span className="gradient-text-accent font-semibold">Full Stack Developer</span>
+              {" "}|{" "}
+              <span className="gradient-text font-semibold">AI Application Developer</span>
             </motion.p>
-            <motion.p 
-              className="text-lg text-muted-foreground max-w-2xl"
+
+            <motion.p
+              className="text-lg text-muted-foreground leading-relaxed max-w-xl"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 3, duration: 0.8 }}
+              transition={{ delay: 2.6, duration: 0.8 }}
             >
-              B.Tech student passionate about building intelligent systems and beautiful web experiences. 
-              Currently exploring the fascinating world of AI & ML at CMR University.
+              I build modern web applications, AI-powered tools, and scalable full-stack
+              solutions for startups and businesses. I specialize in React, Python, Node.js,
+              AI integrations, and modern web technologies.
             </motion.p>
           </div>
 
-          <motion.div 
+          <motion.div
             className="flex flex-wrap gap-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 3.5, duration: 0.8 }}
+            transition={{ delay: 3, duration: 0.8 }}
           >
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Button variant="hero" size="lg" className="group">
-                Download Resume
-                <motion.svg 
-                  className="ml-2 h-4 w-4" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  viewBox="0 0 24 24"
-                  whileHover={{ y: 2 }}
-                  transition={{ type: "spring", stiffness: 400 }}
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </motion.svg>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+              <Button
+                variant="hero"
+                size="lg"
+                className="group text-base px-8 py-6"
+                onClick={() => scrollToSection("#contact")}
+              >
+                <Mail className="h-5 w-5 mr-2" />
+                Hire Me
+                <Sparkles className="h-4 w-4 ml-2 opacity-70 group-hover:opacity-100 transition-opacity" />
               </Button>
             </motion.div>
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Button variant="outline" size="lg">
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+              <Button
+                variant="outline"
+                size="lg"
+                className="text-base px-8 py-6 border-border/50 hover:border-primary/30 hover:bg-primary/5"
+                onClick={() => scrollToSection("#projects")}
+              >
+                <Eye className="h-5 w-5 mr-2" />
                 View Projects
               </Button>
             </motion.div>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+              <a
+                href="/lovable-uploads/99275c1e-7adf-4174-a6be-13bd97a10794.png"
+                download="Mallikarjuna_Reddy_Gali_Resume.png"
+                target="_blank"
+              >
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="text-base px-8 py-6 border-border/50 hover:border-primary/30 hover:bg-primary/5"
+                >
+                  <ArrowDown className="h-5 w-5 mr-2" />
+                  Download Resume
+                </Button>
+              </a>
+            </motion.div>
           </motion.div>
 
-          <motion.div 
-            className="flex gap-4"
+          <motion.div
+            className="flex gap-3 pt-2"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 4, duration: 0.8 }}
+            transition={{ delay: 3.5, duration: 0.8 }}
           >
-            <motion.a 
-              href="https://github.com" 
-              target="_blank" 
+            <motion.a
+              href="https://github.com/MALLIKARJUNAREDDYgali?tab=repositories"
+              target="_blank"
               rel="noopener noreferrer"
-              className="p-3 border border-border rounded-full hover:bg-accent transition-colors hover:shadow-soft"
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              whileTap={{ scale: 0.9 }}
+              className="p-3 glass-card rounded-xl text-foreground/60 hover:text-primary hover:shadow-soft transition-all duration-300"
+              whileHover={{ scale: 1.1, y: -2 }}
+              whileTap={{ scale: 0.95 }}
             >
-              <Github className="h-6 w-6" />
+              <Github className="h-5 w-5" />
             </motion.a>
-            <motion.a 
-              href="https://linkedin.com" 
-              target="_blank" 
+            <motion.a
+              href="https://linkedin.com/in/gali-mallikarjuna-reddy-ab7225349"
+              target="_blank"
               rel="noopener noreferrer"
-              className="p-3 border border-border rounded-full hover:bg-accent transition-colors hover:shadow-soft"
-              whileHover={{ scale: 1.1, rotate: -5 }}
-              whileTap={{ scale: 0.9 }}
+              className="p-3 glass-card rounded-xl text-foreground/60 hover:text-primary hover:shadow-soft transition-all duration-300"
+              whileHover={{ scale: 1.1, y: -2 }}
+              whileTap={{ scale: 0.95 }}
             >
-              <Linkedin className="h-6 w-6" />
+              <Linkedin className="h-5 w-5" />
             </motion.a>
           </motion.div>
         </motion.div>
 
         {/* Hero Image */}
-        <motion.div 
+        <motion.div
           className="flex justify-center lg:justify-end"
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.3 }}
         >
           <div className="relative">
-            <motion.div 
-              className="w-80 h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-primary/20 shadow-glow"
-              whileHover={{ scale: 1.05 }}
+            {/* Decorative ring */}
+            <motion.div
+              className="absolute inset-0 rounded-full"
+              style={{
+                background: 'conic-gradient(from 0deg, hsl(258 90% 60% / 0.2), hsl(200 95% 55% / 0.2), hsl(270 85% 68% / 0.2), hsl(258 90% 60% / 0.2))',
+                padding: '3px',
+              }}
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            >
+              <div className="w-full h-full rounded-full bg-background" />
+            </motion.div>
+
+            <motion.div
+              className="w-72 h-72 lg:w-[400px] lg:h-[400px] rounded-full overflow-hidden border-4 border-white/50 shadow-elevated relative z-10"
+              whileHover={{ scale: 1.03 }}
               transition={{ type: "spring", stiffness: 300 }}
             >
-              <img 
+              <img
                 src="/lovable-uploads/ceea7a8a-7ecc-4608-97a7-08bb6f19be4e.png"
-                alt="Mallikarjuna Reddy Gali"
+                alt="Mallikarjuna Reddy Gali - Full Stack Developer & AI Developer"
                 className="w-full h-full object-cover"
               />
             </motion.div>
-            <motion.div 
-              className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-primary rounded-full opacity-20"
-              animate={{ 
-                y: [0, -20, 0],
-                rotate: [0, 180, 360] 
-              }}
-              transition={{ 
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut" 
-              }}
-            />
-            <motion.div 
-              className="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-secondary rounded-full opacity-30"
-              animate={{ 
-                y: [0, -15, 0],
-                rotate: [0, -180, -360] 
-              }}
-              transition={{ 
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: 1 
-              }}
-            />
+
+            {/* Floating badges */}
+            <motion.div
+              className="absolute -top-4 -right-4 glass-card rounded-2xl px-4 py-3 shadow-card z-20"
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <div className="flex items-center gap-2">
+                <span className="text-2xl">⚛️</span>
+                <span className="text-sm font-semibold text-foreground">React</span>
+              </div>
+            </motion.div>
+
+            <motion.div
+              className="absolute -bottom-2 -left-6 glass-card rounded-2xl px-4 py-3 shadow-card z-20"
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+            >
+              <div className="flex items-center gap-2">
+                <span className="text-2xl">🤖</span>
+                <span className="text-sm font-semibold text-foreground">AI / ML</span>
+              </div>
+            </motion.div>
+
+            <motion.div
+              className="absolute top-1/2 -right-10 glass-card rounded-2xl px-4 py-3 shadow-card z-20"
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+            >
+              <div className="flex items-center gap-2">
+                <span className="text-2xl">🐍</span>
+                <span className="text-sm font-semibold text-foreground">Python</span>
+              </div>
+            </motion.div>
           </div>
         </motion.div>
       </div>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 4, duration: 1 }}
+      >
+        <span className="text-xs text-muted-foreground font-medium tracking-widest uppercase">Scroll</span>
+        <div className="w-6 h-10 border-2 border-muted-foreground/30 rounded-full flex justify-center pt-2">
+          <motion.div
+            className="w-1.5 h-1.5 bg-primary rounded-full"
+            animate={{ y: [0, 16, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </div>
+      </motion.div>
     </section>
   );
 };
